@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Physics: Refraction & Lateral Shift Lab (Dark Edition)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- MathJax for textbook-grade Times New Roman equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        typeset: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            math: ['"Times New Roman"', 'Times', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Enforce Times New Roman for all symbols, equations, and MathJax elements */
+    .math-tnr,
+    .math-tnr *,
+    mjx-container,
+    mjx-container * {
+      font-family: "Times New Roman", Times, Georgia, serif !important;
+      font-weight: 700 !important;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #000000;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #7dd3fc;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans antialiased selection:bg-cyan-400 selection:text-black">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-zinc-800 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-500 to-fuchsia-500 text-black flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5l6.5 6.5m0 0v7l6.5 3.5M10.5 11.5h7.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">
+              Refraction & Lateral Shift in a Rectangular Slab
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/50">
+              CLASS 11 OPTICS
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-amber-300 math-tnr">
+            Snell's Law (<span class="italic text-rose-400">n</span><sub class="text-rose-400">1</sub> sin <span class="italic text-rose-400">i</span> = <span class="italic text-cyan-300">n</span><sub class="text-cyan-300">2</sub> sin <span class="italic text-cyan-300">r</span>) & Lateral Shift (<span class="italic text-emerald-300">d</span>)
+          </p>
+        </div>
+      </div>
+
+      <!-- Advanced Action Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnSpectrumOverlay" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all flex items-center gap-1.5 bg-fuchsia-950/70 border-fuchsia-400/60 text-fuchsia-200 hover:bg-fuchsia-900/70">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-red-500 via-emerald-400 to-violet-500"></span>
+          <span id="txtSpectrumOverlay">RGB Overlay: OFF</span>
+        </button>
+
+        <button id="btnWavefronts" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all flex items-center gap-1.5 bg-cyan-950/70 border-cyan-400/60 text-cyan-200 hover:bg-cyan-900/70">
+          <span id="txtWavefronts">Wavefronts: ON</span>
+        </button>
+
+        <button id="btnToggleTriangle" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all flex items-center gap-1.5 bg-amber-950/70 border-amber-400/60 text-amber-200 hover:bg-amber-900/70">
+          <span id="txtToggleTriangle">Hide △PQR</span>
+        </button>
+
+        <button id="btnPlayPause" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 hover:bg-cyan-300 text-black transition-all flex items-center gap-1.5">
+          <svg id="iconPause" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg id="iconPlay" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span id="txtPlayPause">Pause</span>
+        </button>
+
+        <button id="btnReset" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 transition-all">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- Left Column: Ray Optics Canvas + Live Math & Derivation -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-5">
+
+      <!-- Canvas Card -->
+      <div class="bg-black rounded-2xl border border-zinc-800 shadow-2xl overflow-hidden flex flex-col">
+        <!-- Legend Bar -->
+        <div class="px-4 py-2.5 bg-zinc-950 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <div class="flex flex-wrap items-center gap-3.5">
+            <span class="inline-flex items-center gap-1.5 text-rose-400">
+              <span id="legendRayDot" class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span>Active Ray & Pulses</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-300">
+              <span class="w-4 border-t-2 border-dashed border-slate-400"></span>
+              <span>Original Path</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-indigo-300">
+              <span class="w-4 border-t-2 border-dotted border-indigo-400"></span>
+              <span class="math-tnr">Normals (<span class="italic">N</span>₁, <span class="italic">N</span>₂)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-300">
+              <span class="w-3 h-3 rounded-xs bg-emerald-400/25 border border-emerald-400"></span>
+              <span class="math-tnr">Lateral Shift (<span class="italic">d</span>)</span>
+            </span>
+          </div>
+          <span class="text-xs font-extrabold text-cyan-300 bg-cyan-950/80 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
+            Drag Ray Above Slab
+          </span>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div id="canvasWrapper" class="relative w-full h-[440px] sm:h-[510px] lg:h-[540px] cursor-grab active:cursor-grabbing select-none bg-black">
+          <canvas id="opticsCanvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Dynamic Physics Insight Strip -->
+        <div id="edgeCaseBanner" class="px-4 py-3 bg-cyan-950/45 border-t border-cyan-500/30 flex items-start gap-2.5 text-xs sm:text-sm font-bold">
+          <span class="mt-0.5 text-cyan-300 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          <div id="edgeCaseText" class="text-white leading-relaxed math-tnr">
+            <strong class="text-amber-300">Parallel Emergence:</strong> Because the top and bottom faces of the slab are parallel, the emergent ray is parallel to the incident ray (<span class="italic text-rose-400">e</span> = <span class="italic text-rose-400">i</span> = 45.0°) with lateral shift <strong class="text-emerald-300"><span class="italic">d</span> = 1.65 cm</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Equations & Substitution Panel -->
+      <div class="bg-zinc-950 rounded-2xl border border-zinc-800 p-4 sm:p-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span class="w-2.5 h-5 rounded-full bg-emerald-400"></span>
+            Live Equations & Step-by-Step Calculation
+          </h2>
+          <span class="math-tnr text-sm sm:text-base font-bold px-3 py-1 rounded-lg bg-zinc-900 text-amber-300 border border-zinc-700">
+            Emergent Angle: <span id="readoutEmergent" class="italic text-rose-400">e = i = 45.0°</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Step 1: Snell's Law -->
+          <div class="rounded-xl bg-black border border-cyan-500/35 p-4 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-2">
+                Step 1 · Snell's Law at Top Surface
+              </div>
+              <div class="math-tnr text-base sm:text-lg text-amber-300 bg-zinc-950 px-3.5 py-2.5 rounded-xl border border-zinc-800 mb-3 text-center">
+                \( n_1 \sin i = n_2 \sin r \implies \sin r = \dfrac{\sin i}{n_{\text{eff}}} \)
+              </div>
+            </div>
+            <div id="snellLiveMath" class="math-tnr text-sm sm:text-base text-white space-y-1.5">
+              <div>\( \sin(45.0^\circ) / 1.500 = 0.7071 / 1.500 = 0.4714 \)</div>
+              <div class="text-cyan-300 text-base sm:text-lg pt-0.5">
+                \( \implies r = 28.13^\circ \)
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Lateral Shift -->
+          <div class="rounded-xl bg-black border border-emerald-500/40 p-4 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-2">
+                Step 2 · Lateral Shift Formula (△PQR)
+              </div>
+              <div class="math-tnr text-base sm:text-lg text-amber-300 bg-zinc-950 px-3.5 py-2.5 rounded-xl border border-zinc-800 mb-3 text-center">
+                \( d = \dfrac{t \sin(i - r)}{\cos r} \)
+              </div>
+            </div>
+            <div id="shiftLiveMath" class="math-tnr text-sm sm:text-base text-white space-y-1.5">
+              <div>\( d = \dfrac{5.0 \times \sin(45.0^\circ - 28.13^\circ)}{\cos(28.13^\circ)} \)</div>
+              <div class="text-emerald-300 text-lg sm:text-xl pt-0.5">
+                \( \implies d = 1.65\text{ cm} \)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Quantities Strip -->
+        <div class="mt-4 pt-3.5 border-t border-zinc-800 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center math-tnr">
+          <div class="p-2.5 rounded-xl bg-black border border-amber-500/30">
+            <div class="text-amber-300 text-xs">Deviation (<span class="italic">i − r</span>)</div>
+            <div id="statDeviation" class="text-base sm:text-lg text-white mt-0.5">16.87°</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black border border-cyan-500/30">
+            <div class="text-cyan-300 text-xs">Path <span class="italic">PQ</span> = <span class="italic">t</span> / cos <span class="italic">r</span></div>
+            <div id="statPathLength" class="text-base sm:text-lg text-white mt-0.5">5.67 cm</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black border border-fuchsia-500/30">
+            <div class="text-fuchsia-300 text-xs">Index (<span class="italic">n</span><sub>eff</sub>)</div>
+            <div id="statEffectiveMu" class="text-base sm:text-lg text-white mt-0.5">1.500</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black border border-emerald-500/30">
+            <div class="text-emerald-300 text-xs">Speed (<span class="italic">v</span> = <span class="italic">c</span>/<span class="italic">n</span><sub>eff</sub>)</div>
+            <div id="statSpeed" class="text-base sm:text-lg text-white mt-0.5">2.00 × 10⁸ m/s</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Controls & Exam Proof -->
+    <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-5">
+
+      <!-- Parameter Controls -->
+      <div class="bg-zinc-950 rounded-2xl border border-zinc-800 p-4 sm:p-5 shadow-xl space-y-5">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <h2 class="text-sm sm:text-base font-extrabold text-cyan-300 flex items-center gap-2">
+            <span class="w-2.5 h-5 rounded-full bg-cyan-400"></span>
+            Interactive Controls
+          </h2>
+          <span class="text-xs font-bold text-amber-300">Live Lab</span>
+        </div>
+
+        <!-- 1. Angle of Incidence -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="sliderAngle" class="text-sm font-extrabold text-white math-tnr">
+              1. Angle of Incidence (<span class="italic text-rose-400">i</span>)
+            </label>
+            <span id="valAngle" class="math-tnr text-base px-2.5 py-0.5 rounded-lg bg-rose-950/70 text-rose-300 border border-rose-500/40">
+              45.0°
+            </span>
+          </div>
+          <input id="sliderAngle" type="range" min="0" max="85" step="0.5" value="45"
+            class="w-full bg-zinc-800" />
+          <div class="flex justify-between text-xs math-tnr text-cyan-300 pt-0.5">
+            <button type="button" class="quick-angle hover:text-amber-300 underline" data-angle="0">0°</button>
+            <button type="button" class="quick-angle hover:text-amber-300 underline" data-angle="30">30°</button>
+            <button type="button" class="quick-angle hover:text-amber-300 underline" data-angle="45">45°</button>
+            <button type="button" class="quick-angle hover:text-amber-300 underline" data-angle="60">60°</button>
+            <button type="button" class="quick-angle hover:text-amber-300 underline" data-angle="85">85°</button>
+          </div>
+        </div>
+
+        <!-- 2. Slab Thickness -->
+        <div class="space-y-2 pt-3 border-t border-zinc-800">
+          <div class="flex items-center justify-between">
+            <label for="sliderThickness" class="text-sm font-extrabold text-white math-tnr">
+              2. Slab Thickness (<span class="italic text-cyan-300">t</span>)
+            </label>
+            <span id="valThickness" class="math-tnr text-base px-2.5 py-0.5 rounded-lg bg-cyan-950/70 text-cyan-300 border border-cyan-500/40">
+              5.0 cm
+            </span>
+          </div>
+          <input id="sliderThickness" type="range" min="1" max="10" step="0.1" value="5"
+            class="w-full bg-zinc-800" />
+          <div class="flex justify-between text-xs math-tnr text-zinc-400">
+            <span>1.0 cm</span>
+            <span>5.0 cm</span>
+            <span>10.0 cm</span>
+          </div>
+        </div>
+
+        <!-- 3. Refractive Index + Materials -->
+        <div class="space-y-2.5 pt-3 border-t border-zinc-800">
+          <div class="flex items-center justify-between">
+            <label for="sliderMu" class="text-sm font-extrabold text-white math-tnr">
+              3. Refractive Index (<span class="italic text-fuchsia-300">n</span>₀)
+            </label>
+            <span id="valMu" class="math-tnr text-base px-2.5 py-0.5 rounded-lg bg-fuchsia-950/70 text-fuchsia-300 border border-fuchsia-500/40">
+              1.50
+            </span>
+          </div>
+          <input id="sliderMu" type="range" min="1.00" max="2.42" step="0.01" value="1.50"
+            class="w-full bg-zinc-800" />
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-mu="1.33"
+              class="preset-mu px-3 py-2 rounded-xl text-xs font-extrabold border border-zinc-700 bg-black hover:border-cyan-400 text-left transition-all flex items-center justify-between">
+              <span class="text-sky-300">Water</span>
+              <span class="math-tnr text-sm text-white">1.33</span>
+            </button>
+            <button type="button" data-mu="1.50"
+              class="preset-mu px-3 py-2 rounded-xl text-xs font-extrabold border-2 border-cyan-400 bg-cyan-950/60 text-left transition-all flex items-center justify-between">
+              <span class="text-cyan-200">Crown Glass</span>
+              <span class="math-tnr text-sm text-white">1.50</span>
+            </button>
+            <button type="button" data-mu="1.65"
+              class="preset-mu px-3 py-2 rounded-xl text-xs font-extrabold border border-zinc-700 bg-black hover:border-cyan-400 text-left transition-all flex items-center justify-between">
+              <span class="text-amber-300">Flint Glass</span>
+              <span class="math-tnr text-sm text-white">1.65</span>
+            </button>
+            <button type="button" data-mu="2.42"
+              class="preset-mu px-3 py-2 rounded-xl text-xs font-extrabold border border-zinc-700 bg-black hover:border-cyan-400 text-left transition-all flex items-center justify-between">
+              <span class="text-fuchsia-300">Diamond</span>
+              <span class="math-tnr text-sm text-white">2.42</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Light Wavelength -->
+        <div class="space-y-2.5 pt-3 border-t border-zinc-800">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-white math-tnr">
+              4. Light Wavelength (<span class="italic text-amber-300">λ</span>)
+            </span>
+            <span id="valDispersionTag" class="math-tnr text-xs px-2.5 py-0.5 rounded bg-zinc-900 text-amber-300 border border-zinc-700">
+              Δ<span class="italic">n</span> = +0.000
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-wavelength="red"
+              class="btn-wavelength p-2.5 rounded-xl border-2 border-rose-500 bg-rose-950/50 text-center transition-all">
+              <div class="w-4 h-4 rounded-full bg-rose-500 mx-auto mb-1 shadow-sm shadow-rose-500/60"></div>
+              <div class="text-xs font-extrabold text-rose-300">Red</div>
+              <div class="math-tnr text-xs text-rose-200">650 nm</div>
+            </button>
+
+            <button type="button" data-wavelength="green"
+              class="btn-wavelength p-2.5 rounded-xl border border-zinc-700 bg-black hover:border-emerald-400 text-center transition-all">
+              <div class="w-4 h-4 rounded-full bg-emerald-400 mx-auto mb-1 shadow-sm shadow-emerald-400/60"></div>
+              <div class="text-xs font-extrabold text-emerald-300">Green</div>
+              <div class="math-tnr text-xs text-emerald-200">532 nm</div>
+            </button>
+
+            <button type="button" data-wavelength="violet"
+              class="btn-wavelength p-2.5 rounded-xl border border-zinc-700 bg-black hover:border-violet-400 text-center transition-all">
+              <div class="w-4 h-4 rounded-full bg-violet-400 mx-auto mb-1 shadow-sm shadow-violet-400/60"></div>
+              <div class="text-xs font-extrabold text-violet-300">Violet</div>
+              <div class="math-tnr text-xs text-violet-200">405 nm</div>
+            </button>
+          </div>
+          <p class="text-xs font-bold text-zinc-300 leading-relaxed math-tnr">
+            <strong class="text-amber-300">Dispersion:</strong> Shorter wavelengths (Violet, 405 nm) have a higher index (<span class="italic text-violet-300">n</span><sub>violet</sub> > <span class="italic text-rose-400">n</span><sub>red</sub>), bending more and giving a greater lateral shift <span class="italic text-emerald-300">d</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Exam Derivation Notes -->
+      <div class="bg-zinc-950 rounded-2xl border border-zinc-800 p-4 sm:p-5 shadow-xl">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-3">
+          Board Derivation Summary (Right △PQR)
+        </h3>
+        <ol class="text-sm font-bold text-white space-y-2.5 list-decimal list-inside leading-relaxed math-tnr">
+          <li>
+            In right <strong class="text-cyan-300">△PQN₂</strong>:
+            \( \cos r = \dfrac{t}{PQ} \implies PQ = \dfrac{t}{\cos r} \)
+          </li>
+          <li>
+            In right <strong class="text-amber-300">△PQR</strong>:
+            \( \sin(i - r) = \dfrac{QR}{PQ} = \dfrac{d}{PQ} \)
+          </li>
+          <li>
+            Substitute <span class="italic text-cyan-300">PQ</span>:
+            <strong class="text-emerald-300">\( d = \dfrac{t \sin(i - r)}{\cos r} \)</strong>
+          </li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        angleDeg: 45.0,
+        thicknessCm: 5.0,
+        baseMu: 1.50,
+        wavelengthKey: 'red',
+        showTriangle: true,
+        showSpectrumOverlay: false,
+        showWavefronts: true,
+        isPlaying: true,
+        photonPhase: 0,
+        isDraggingRay: false,
+        lastTimestamp: 0
+      };
+
+      const WAVELENGTHS = {
+        red: {
+          name: 'Red',
+          nm: 650,
+          deltaMu: 0.000,
+          hex: '#fb7185',
+          glow: 'rgba(251, 113, 133, 0.45)'
+        },
+        green: {
+          name: 'Green',
+          nm: 532,
+          deltaMu: 0.014,
+          hex: '#34d399',
+          glow: 'rgba(52, 211, 153, 0.45)'
+        },
+        violet: {
+          name: 'Violet',
+          nm: 405,
+          deltaMu: 0.036,
+          hex: '#c084fc',
+          glow: 'rgba(192, 132, 252, 0.48)'
+        }
+      };
+
+      const canvas = document.getElementById('opticsCanvas');
+      const ctx = canvas.getContext('2d');
+      const canvasWrapper = document.getElementById('canvasWrapper');
+
+      const sliderAngle = document.getElementById('sliderAngle');
+      const sliderThickness = document.getElementById('sliderThickness');
+      const sliderMu = document.getElementById('sliderMu');
+
+      const valAngle = document.getElementById('valAngle');
+      const valThickness = document.getElementById('valThickness');
+      const valMu = document.getElementById('valMu');
+      const valDispersionTag = document.getElementById('valDispersionTag');
+
+      const btnSpectrumOverlay = document.getElementById('btnSpectrumOverlay');
+      const txtSpectrumOverlay = document.getElementById('txtSpectrumOverlay');
+      const btnWavefronts = document.getElementById('btnWavefronts');
+      const txtWavefronts = document.getElementById('txtWavefronts');
+      const btnToggleTriangle = document.getElementById('btnToggleTriangle');
+      const txtToggleTriangle = document.getElementById('txtToggleTriangle');
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const iconPause = document.getElementById('iconPause');
+      const iconPlay = document.getElementById('iconPlay');
+      const txtPlayPause = document.getElementById('txtPlayPause');
+      const btnReset = document.getElementById('btnReset');
+
+      const legendRayDot = document.getElementById('legendRayDot');
+      const edgeCaseBanner = document.getElementById('edgeCaseBanner');
+      const edgeCaseText = document.getElementById('edgeCaseText');
+      const readoutEmergent = document.getElementById('readoutEmergent');
+      const snellLiveMath = document.getElementById('snellLiveMath');
+      const shiftLiveMath = document.getElementById('shiftLiveMath');
+
+      const statDeviation = document.getElementById('statDeviation');
+      const statPathLength = document.getElementById('statPathLength');
+      const statEffectiveMu = document.getElementById('statEffectiveMu');
+      const statSpeed = document.getElementById('statSpeed');
+
+      let pointOfIncidence = { x: 0, y: 0 };
+      let mathTypesetTimer = null;
+
+      function typesetMath() {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          clearTimeout(mathTypesetTimer);
+          mathTypesetTimer = setTimeout(() => {
+            window.MathJax.typesetPromise([snellLiveMath, shiftLiveMath, edgeCaseText]).catch(() => {});
+          }, 30);
+        }
+      }
+
+      function computeForWavelength(waveKey) {
+        const wave = WAVELENGTHS[waveKey];
+        const dispersionScale = Math.max(0, (state.baseMu - 1.0) / 0.50);
+        const appliedDeltaMu = state.baseMu > 1.001 ? wave.deltaMu * Math.min(2.2, dispersionScale) : 0;
+        const muEff = Number((state.baseMu + appliedDeltaMu).toFixed(4));
+
+        const iRad = (state.angleDeg * Math.PI) / 180;
+        const sinI = Math.sin(iRad);
+        const sinR = Math.min(1, sinI / muEff);
+        const rRad = Math.asin(sinR);
+        const rDeg = (rRad * 180) / Math.PI;
+
+        const devRad = iRad - rRad;
+        const devDeg = state.angleDeg - rDeg;
+
+        const pathLengthCm = state.thicknessCm / Math.cos(rRad);
+        const lateralShiftCm = (state.thicknessCm * Math.sin(devRad)) / Math.cos(rRad);
+        const speedInMedium = 3.0 / muEff;
+
+        return {
+          wave,
+          appliedDeltaMu,
+          muEff,
+          iDeg: state.angleDeg,
+          iRad,
+          rDeg,
+          rRad,
+          eDeg: state.angleDeg,
+          devDeg,
+          devRad,
+          tCm: state.thicknessCm,
+          pathLengthCm,
+          lateralShiftCm,
+          speedInMedium
+        };
+      }
+
+      function updateUIReadouts(phys) {
+        valAngle.textContent = `${phys.iDeg.toFixed(1)}°`;
+        valThickness.textContent = `${phys.tCm.toFixed(1)} cm`;
+        valMu.textContent = state.baseMu.toFixed(2);
+        valDispersionTag.innerHTML = `Δ<span class="italic">n</span> = +${phys.appliedDeltaMu.toFixed(3)}`;
+
+        readoutEmergent.innerHTML = `e = i = ${phys.eDeg.toFixed(1)}°`;
+        legendRayDot.style.backgroundColor = phys.wave.hex;
+
+        const sinIStr = Math.sin(phys.iRad).toFixed(4);
+        const sinRStr = Math.sin(phys.rRad).toFixed(4);
+
+        snellLiveMath.innerHTML = `
+          <div>\\( \\sin(${phys.iDeg.toFixed(1)}^\\circ) / ${phys.muEff.toFixed(3)} = ${sinIStr} / ${phys.muEff.toFixed(3)} = ${sinRStr} \\)</div>
+          <div class="text-cyan-300 text-base sm:text-lg pt-0.5">
+            \\( \\implies r = ${phys.rDeg.toFixed(2)}^\\circ \\)
+          </div>
+        `;
+
+        shiftLiveMath.innerHTML = `
+          <div>\\( d = \\dfrac{${phys.tCm.toFixed(1)} \\times \\sin(${phys.iDeg.toFixed(1)}^\\circ - ${phys.rDeg.toFixed(2)}^\\circ)}{\\cos(${phys.rDeg.toFixed(2)}^\\circ)} \\)</div>
+          <div class="text-emerald-300 text-lg sm:text-xl pt-0.5">
+            \\( \\implies d = ${phys.lateralShiftCm.toFixed(2)}\\text{ cm} \\)
+          </div>
+        `;
+
+        statDeviation.textContent = `${phys.devDeg.toFixed(2)}°`;
+        statPathLength.textContent = `${phys.pathLengthCm.toFixed(2)} cm`;
+        statEffectiveMu.textContent = phys.muEff.toFixed(3);
+        statSpeed.textContent = `${phys.speedInMedium.toFixed(2)} × 10⁸ m/s`;
+
+        if (phys.iDeg === 0) {
+          edgeCaseBanner.className = "px-4 py-3 bg-amber-950/55 border-t border-amber-400/40 flex items-start gap-2.5 text-xs sm:text-sm font-bold";
+          edgeCaseText.innerHTML = `
+            <strong class="text-amber-300">Normal Incidence (<span class="italic">i</span> = 0°):</strong> Ray enters along the normal, so <span class="italic text-cyan-300">r</span> = 0°, zero bending occurs, and lateral shift <strong class="text-emerald-300"><span class="italic">d</span> = 0.00 cm</strong>.
+          `;
+        } else if (Math.abs(phys.muEff - 1.0) < 0.005) {
+          edgeCaseBanner.className = "px-4 py-3 bg-amber-950/55 border-t border-amber-400/40 flex items-start gap-2.5 text-xs sm:text-sm font-bold";
+          edgeCaseText.innerHTML = `
+            <strong class="text-amber-300">Matched Optical Index (<span class="italic">n</span> = 1.00):</strong> Slab matches surrounding air, so <span class="italic text-cyan-300">r</span> = <span class="italic text-rose-400">i</span> and lateral shift <strong class="text-emerald-300"><span class="italic">d</span> = 0.00 cm</strong>.
+          `;
+        } else if (phys.iDeg >= 80) {
+          edgeCaseBanner.className = "px-4 py-3 bg-fuchsia-950/55 border-t border-fuchsia-400/40 flex items-start gap-2.5 text-xs sm:text-sm font-bold";
+          edgeCaseText.innerHTML = `
+            <strong class="text-fuchsia-300">Grazing Incidence (<span class="italic">i</span> → 90°):</strong> Lateral shift approaches slab thickness <span class="italic text-cyan-300">t</span>: currently <strong class="text-emerald-300"><span class="italic">d</span> = ${phys.lateralShiftCm.toFixed(2)} cm</strong> vs <span class="italic text-cyan-300">t</span> = <strong class="text-amber-300">${phys.tCm.toFixed(1)} cm</strong>.
+          `;
+        } else {
+          edgeCaseBanner.className = "px-4 py-3 bg-cyan-950/45 border-t border-cyan-500/35 flex items-start gap-2.5 text-xs sm:text-sm font-bold";
+          edgeCaseText.innerHTML = `
+            <strong class="text-amber-300">Parallel Emergence:</strong> Opposite faces are parallel, so the emergent ray is parallel to the incident ray (<span class="italic text-rose-400">e</span> = <span class="italic text-rose-400">i</span> = ${phys.eDeg.toFixed(1)}°) and shifted by <strong class="text-emerald-300"><span class="italic">d</span> = ${phys.lateralShiftCm.toFixed(2)} cm</strong>.
+          `;
+        }
+
+        typesetMath();
+      }
+
+      function resizeCanvas() {
+        const rect = canvasWrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawArrowHead(ctx, fromX, fromY, toX, toY, size, color) {
+        const angle = Math.atan2(toY - fromY, toX - fromX);
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(toX, toY);
+        ctx.lineTo(
+          toX - size * Math.cos(angle - Math.PI / 6),
+          toY - size * Math.sin(angle - Math.PI / 6)
+        );
+        ctx.lineTo(
+          toX - size * Math.cos(angle + Math.PI / 6),
+          toY - size * Math.sin(angle + Math.PI / 6)
+        );
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawAngleArc(ctx, cx, cy, radius, startAngle, endAngle, label, color, labelOffsetRadius = 18) {
+        if (Math.abs(endAngle - startAngle) < 0.02) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        let diff = endAngle - startAngle;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        ctx.arc(cx, cy, radius, startAngle, startAngle + diff, diff < 0);
+        ctx.stroke();
+
+        const midAngle = startAngle + diff / 2;
+        const lx = cx + (radius + labelOffsetRadius) * Math.cos(midAngle);
+        const ly = cy + (radius + labelOffsetRadius) * Math.sin(midAngle);
+        ctx.fillStyle = color;
+        ctx.font = 'italic bold 15px "Times New Roman", Times, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, lx, ly);
+        ctx.restore();
+      }
+
+      function drawWavefrontTicks(ctx, x1, y1, x2, y2, color, spacingPx, phasePx, isItalicNormal) {
+        const segLen = Math.hypot(x2 - x1, y2 - y1);
+        if (segLen < 12) return;
+        const ux = (x2 - x1) / segLen;
+        const uy = (y2 - y1) / segLen;
+        // Perpendicular unit vector (wavefront line is perpendicular to ray)
+        const px = -uy;
+        const py = ux;
+        const halfTick = 8;
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = 0.55;
+        const offset = phasePx % spacingPx;
+        for (let d = offset; d < segLen; d += spacingPx) {
+          const cx = x1 + ux * d;
+          const cy = y1 + uy * d;
+          ctx.beginPath();
+          ctx.moveTo(cx - px * halfTick, cy - py * halfTick);
+          ctx.lineTo(cx + px * halfTick, cy + py * halfTick);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function renderScene() {
+        const rect = canvasWrapper.getBoundingClientRect();
+        const W = rect.width;
+        const H = rect.height;
+        const phys = computeForWavelength(state.wavelengthKey);
+
+        // Pure black background
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, W, H);
+
+        const colors = {
+          grid: 'rgba(56, 189, 248, 0.06)',
+          slabFill: `rgba(14, 165, 233, ${0.11 + (phys.muEff - 1) * 0.12})`,
+          slabBorder: '#38bdf8',
+          normal: '#818cf8',
+          undeviated: '#94a3b8',
+          ray: phys.wave.hex,
+          textMain: '#ffffff',
+          textMuted: '#cbd5e1',
+          shiftColor: '#34d399',
+          triangleFill: 'rgba(250, 204, 21, 0.18)',
+          triangleStroke: '#facc15'
+        };
+
+        // Subtle grid on black
+        ctx.strokeStyle = colors.grid;
+        ctx.lineWidth = 1;
+        const gridStep = 28;
+        for (let x = 0; x < W; x += gridStep) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+          ctx.stroke();
+        }
+        for (let y = 0; y < H; y += gridStep) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+
+        // Slab dimensions
+        const maxSlabPx = Math.min(H * 0.44, 225);
+        const pxPerCm = maxSlabPx / 10.0;
+        const slabHeightPx = phys.tCm * pxPerCm;
+        const slabWidthPx = Math.min(W * 0.86, 680);
+        const slabLeft = (W - slabWidthPx) / 2;
+        const slabTop = (H - slabHeightPx) / 2 - 8;
+        const slabBottom = slabTop + slabHeightPx;
+
+        const Px = slabLeft + slabWidthPx * 0.34;
+        const Py = slabTop;
+        pointOfIncidence = { x: Px, y: Py };
+
+        // Slab body
+        ctx.save();
+        ctx.fillStyle = colors.slabFill;
+        ctx.strokeStyle = colors.slabBorder;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.roundRect(slabLeft, slabTop, slabWidthPx, slabHeightPx, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = 'italic bold 15px "Times New Roman", Times, serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('A', slabLeft + 10, slabTop - 8);
+        ctx.fillText('B', slabLeft + slabWidthPx - 22, slabTop - 8);
+        ctx.fillText('D', slabLeft + 10, slabBottom + 19);
+        ctx.fillText('C', slabLeft + slabWidthPx - 22, slabBottom + 19);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'italic bold 14px "Times New Roman", Times, serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`Slab (n = ${phys.muEff.toFixed(3)})`, slabLeft + slabWidthPx - 14, slabBottom - 10);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fde047';
+        ctx.fillText('Air (n₁ = 1.00)', slabLeft + 14, slabTop - 25);
+        ctx.restore();
+
+        // Primary ray coordinates
+        const incidentLen = Math.min(Py - 24, 145) / Math.max(0.35, Math.cos(phys.iRad));
+        const Sx = Px - incidentLen * Math.sin(phys.iRad);
+        const Sy = Py - incidentLen * Math.cos(phys.iRad);
+
+        const dxSlab = slabHeightPx * Math.tan(phys.rRad);
+        const Qx = Px + dxSlab;
+        const Qy = slabBottom;
+
+        const emergentLen = Math.min(H - Qy - 24, 145) / Math.max(0.35, Math.cos(phys.iRad));
+        const Ex = Qx + emergentLen * Math.sin(phys.iRad);
+        const Ey = Qy + emergentLen * Math.cos(phys.iRad);
+
+        const totalForwardDist = (Qy - Py) / Math.max(0.2, Math.cos(phys.iRad)) + emergentLen * 0.85;
+        const Ux = Px + totalForwardDist * Math.sin(phys.iRad);
+        const Uy = Py + totalForwardDist * Math.cos(phys.iRad);
+
+        const projS = (Qx - Px) * Math.sin(phys.iRad) + (Qy - Py) * Math.cos(phys.iRad);
+        const Rx = Px + projS * Math.sin(phys.iRad);
+        const Ry = Py + projS * Math.cos(phys.iRad);
+
+        // Thickness marker
+        const dimX = slabLeft - 20;
+        if (dimX > 26) {
+          ctx.save();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.fillStyle = '#fde047';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(dimX, slabTop);
+          ctx.lineTo(dimX, slabBottom);
+          ctx.moveTo(dimX - 5, slabTop);
+          ctx.lineTo(dimX + 5, slabTop);
+          ctx.moveTo(dimX - 5, slabBottom);
+          ctx.lineTo(dimX + 5, slabBottom);
+          ctx.stroke();
+
+          ctx.font = 'italic bold 14px "Times New Roman", Times, serif';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`t = ${phys.tCm.toFixed(1)} cm`, dimX - 7, (slabTop + slabBottom) / 2);
+          ctx.restore();
+        }
+
+        // Normals N1 and N2
+        ctx.save();
+        ctx.strokeStyle = colors.normal;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 5]);
+
+        const n1Top = Math.max(18, Py - 95);
+        const n1Bot = Math.min(H - 18, slabBottom + 28);
+        ctx.beginPath();
+        ctx.moveTo(Px, n1Top);
+        ctx.lineTo(Px, n1Bot);
+        ctx.stroke();
+
+        const n2Top = Math.max(18, slabTop - 28);
+        const n2Bot = Math.min(H - 18, Qy + 95);
+        ctx.beginPath();
+        ctx.moveTo(Qx, n2Top);
+        ctx.lineTo(Qx, n2Bot);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#a5b4fc';
+        ctx.font = 'italic bold 15px "Times New Roman", Times, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('N₁', Px, n1Top - 6);
+        ctx.fillText("N₁'", Px, n1Bot + 13);
+        ctx.fillText('N₂', Qx, n2Top - 6);
+        ctx.fillText("N₂'", Qx, n2Bot + 13);
+        ctx.restore();
+
+        // Derivation Triangle △PQR
+        if (state.showTriangle && phys.iDeg > 0.5 && phys.lateralShiftCm > 0.02) {
+          ctx.save();
+          ctx.fillStyle = colors.triangleFill;
+          ctx.strokeStyle = colors.triangleStroke;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(Px, Py);
+          ctx.lineTo(Qx, Qy);
+          ctx.lineTo(Rx, Ry);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          const sqSize = Math.min(11, Math.hypot(Qx - Rx, Qy - Ry) * 0.45);
+          if (sqSize > 3) {
+            const ux = Math.sin(phys.iRad);
+            const uy = Math.cos(phys.iRad);
+            const rqLen = Math.hypot(Qx - Rx, Qy - Ry);
+            const vx = (Qx - Rx) / rqLen;
+            const vy = (Qy - Ry) / rqLen;
+
+            ctx.beginPath();
+            ctx.moveTo(Rx - ux * sqSize, Ry - uy * sqSize);
+            ctx.lineTo(Rx - ux * sqSize + vx * sqSize, Ry - uy * sqSize + vy * sqSize);
+            ctx.lineTo(Rx + vx * sqSize, Ry + vy * sqSize);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = '#fde047';
+          ctx.font = 'italic bold 15px "Times New Roman", Times, serif';
+          ctx.fillText('R', Rx + 11, Ry - 6);
+          ctx.restore();
+        }
+
+        // Undeviated path
+        ctx.save();
+        ctx.strokeStyle = colors.undeviated;
+        ctx.lineWidth = 1.9;
+        ctx.setLineDash([7, 6]);
+        ctx.beginPath();
+        ctx.moveTo(Px, Py);
+        ctx.lineTo(Ux, Uy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (phys.iDeg > 4) {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = 'italic bold 14px "Times New Roman", Times, serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Undeviated Ray', Ux + 8, Uy - 4);
+        }
+        ctx.restore();
+
+        // Optional RGB Dispersion Overlay (Red, Green, Violet together)
+        if (state.showSpectrumOverlay && phys.iDeg > 0.5 && state.baseMu > 1.005) {
+          ['red', 'green', 'violet'].forEach((wKey) => {
+            if (wKey === state.wavelengthKey) return;
+            const alt = computeForWavelength(wKey);
+            const altQx = Px + slabHeightPx * Math.tan(alt.rRad);
+            const altEx = altQx + emergentLen * Math.sin(alt.iRad);
+
+            ctx.save();
+            ctx.strokeStyle = alt.wave.hex;
+            ctx.lineWidth = 2.0;
+            ctx.globalAlpha = 0.72;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(Px, Py);
+            ctx.lineTo(altQx, Qy);
+            ctx.lineTo(altEx, Ey);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = alt.wave.hex;
+            ctx.font = 'italic bold 13px "Times New Roman", Times, serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`${alt.wave.name[0]}: d=${alt.lateralShiftCm.toFixed(2)}`, altEx + 6, Ey - 4);
+            ctx.restore();
+          });
+        }
+
+        // Lateral shift QR = d
+        if (phys.iDeg > 0.5 && phys.lateralShiftCm > 0.02) {
+          ctx.save();
+          ctx.strokeStyle = colors.shiftColor;
+          ctx.fillStyle = colors.shiftColor;
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(Rx, Ry);
+          ctx.lineTo(Qx, Qy);
+          ctx.stroke();
+
+          const distPx = Math.hypot(Qx - Rx, Qy - Ry);
+          if (distPx > 14) {
+            drawArrowHead(ctx, Rx, Ry, Qx, Qy, 8.5, colors.shiftColor);
+            drawArrowHead(ctx, Qx, Qy, Rx, Ry, 8.5, colors.shiftColor);
+          }
+
+          const midShiftY = (Ry + Qy) / 2;
+          ctx.font = 'italic bold 15px "Times New Roman", Times, serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`d = ${phys.lateralShiftCm.toFixed(2)} cm`, Math.max(Rx, Qx) + 10, midShiftY + 14);
+          ctx.restore();
+        }
+
+        // Angle arcs
+        drawAngleArc(ctx, Px, Py, 36, -Math.PI / 2, -Math.PI / 2 - phys.iRad, `i = ${phys.iDeg.toFixed(0)}°`, colors.ray, 22);
+        drawAngleArc(ctx, Px, Py, 42, Math.PI / 2, Math.PI / 2 - phys.rRad, `r = ${phys.rDeg.toFixed(1)}°`, '#7dd3fc', 21);
+        drawAngleArc(ctx, Qx, Qy, 34, -Math.PI / 2, -Math.PI / 2 - phys.rRad, "r'", '#a5b4fc', 16);
+        drawAngleArc(ctx, Qx, Qy, 38, Math.PI / 2, Math.PI / 2 - phys.iRad, `e = ${phys.eDeg.toFixed(0)}°`, colors.ray, 21);
+
+        if (state.showTriangle && phys.devDeg > 3.5) {
+          drawAngleArc(ctx, Px, Py, 68, Math.PI / 2 - phys.iRad, Math.PI / 2 - phys.rRad, 'i − r', '#fde047', 20);
+        }
+
+        // Wavefront ticks (wavelength compressed inside slab by 1 / n_eff)
+        if (state.showWavefronts) {
+          const airSpacing = 22;
+          const slabSpacing = Math.max(8, airSpacing / phys.muEff);
+          drawWavefrontTicks(ctx, Sx, Sy, Px, Py, colors.ray, airSpacing, state.photonPhase * 0.25);
+          drawWavefrontTicks(ctx, Px, Py, Qx, Qy, colors.ray, slabSpacing, state.photonPhase * 0.25);
+          drawWavefrontTicks(ctx, Qx, Qy, Ex, Ey, colors.ray, airSpacing, state.photonPhase * 0.25);
+        }
+
+        // Primary light rays
+        ctx.save();
+        ctx.strokeStyle = colors.ray;
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.shadowColor = phys.wave.glow;
+        ctx.shadowBlur = 14;
+
+        ctx.beginPath();
+        ctx.moveTo(Sx, Sy);
+        ctx.lineTo(Px, Py);
+        ctx.lineTo(Qx, Qy);
+        ctx.lineTo(Ex, Ey);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        drawArrowHead(ctx, Sx, Sy, (Sx + Px) / 2, (Sy + Py) / 2, 10.5, colors.ray);
+        drawArrowHead(ctx, Px, Py, (Px + Qx) / 2, (Py + Qy) / 2, 10.5, colors.ray);
+        drawArrowHead(ctx, Qx, Qy, (Qx + Ex) / 2, (Qy + Ey) / 2, 10.5, colors.ray);
+        ctx.restore();
+
+        // Animated light pulses (slower inside slab by 1 / n_eff)
+        const len1 = Math.hypot(Px - Sx, Py - Sy);
+        const len2 = Math.hypot(Qx - Px, Qy - Py);
+        const len3 = Math.hypot(Ex - Qx, Ey - Qy);
+
+        const optTime1 = len1;
+        const optTime2 = len2 * phys.muEff;
+        const optTime3 = len3;
+        const totalOptTime = optTime1 + optTime2 + optTime3;
+
+        const numPhotons = 6;
+        const spacing = totalOptTime / numPhotons;
+
+        for (let k = 0; k < numPhotons; k++) {
+          const t = (state.photonPhase + k * spacing) % totalOptTime;
+          let px, py, radius;
+
+          if (t < optTime1) {
+            const frac = t / optTime1;
+            px = Sx + (Px - Sx) * frac;
+            py = Sy + (Py - Sy) * frac;
+            radius = 4.6;
+          } else if (t < optTime1 + optTime2) {
+            const frac = (t - optTime1) / optTime2;
+            px = Px + (Qx - Px) * frac;
+            py = Py + (Qy - Py) * frac;
+            radius = 4.0;
+          } else {
+            const frac = (t - optTime1 - optTime2) / optTime3;
+            px = Qx + (Ex - Qx) * frac;
+            py = Qy + (Ey - Qy) * frac;
+            radius = 4.6;
+          }
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, radius + 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = phys.wave.glow;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = colors.ray;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Labels P, Q, and rays
+        ctx.save();
+        [
+          { x: Px, y: Py, label: 'P', ox: -16, oy: -8 },
+          { x: Qx, y: Qy, label: 'Q', ox: -16, oy: 17 }
+        ].forEach(pt => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.font = 'italic bold 15px "Times New Roman", Times, serif';
+          ctx.fillText(pt.label, pt.x + pt.ox, pt.y + pt.oy);
+        });
+
+        ctx.font = 'italic bold 15px "Times New Roman", Times, serif';
+        ctx.fillStyle = colors.ray;
+        ctx.textAlign = 'right';
+        ctx.fillText('Incident Ray', (Sx + Px) / 2 - 12, (Sy + Py) / 2);
+
+        if (slabHeightPx > 55) {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText('Refracted Ray', (Px + Qx) / 2 + 12, (Py + Qy) / 2 - 4);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = colors.ray;
+        ctx.fillText('Emergent Ray', (Qx + Ex) / 2 + 12, (Qy + Ey) / 2 + 4);
+        ctx.restore();
+      }
+
+      function animate(timestamp) {
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+        const dt = Math.min(0.05, (timestamp - state.lastTimestamp) / 1000);
+        state.lastTimestamp = timestamp;
+
+        if (state.isPlaying) {
+          state.photonPhase += 165 * dt;
+        }
+
+        renderScene();
+        requestAnimationFrame(animate);
+      }
+
+      function syncAll() {
+        const phys = computeForWavelength(state.wavelengthKey);
+        updateUIReadouts(phys);
+      }
+
+      sliderAngle.addEventListener('input', (e) => {
+        state.angleDeg = parseFloat(e.target.value);
+        syncAll();
+      });
+
+      sliderThickness.addEventListener('input', (e) => {
+        state.thicknessCm = parseFloat(e.target.value);
+        syncAll();
+      });
+
+      sliderMu.addEventListener('input', (e) => {
+        state.baseMu = parseFloat(e.target.value);
+        highlightActiveMuPreset();
+        syncAll();
+      });
+
+      document.querySelectorAll('.quick-angle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const angle = parseFloat(btn.dataset.angle);
+          state.angleDeg = angle;
+          sliderAngle.value = angle;
+          syncAll();
+        });
+      });
+
+      function highlightActiveMuPreset() {
+        document.querySelectorAll('.preset-mu').forEach(btn => {
+          const btnMu = parseFloat(btn.dataset.mu);
+          const isMatch = Math.abs(btnMu - state.baseMu) < 0.005;
+          btn.className = isMatch
+            ? 'preset-mu px-3 py-2 rounded-xl text-xs font-extrabold border-2 border-cyan-400 bg-cyan-950/60 text-left transition-all flex items-center justify-between'
+            : 'preset-mu px-3 py-2 rounded-xl text-xs font-extrabold border border-zinc-700 bg-black hover:border-cyan-400 text-left transition-all flex items-center justify-between';
+        });
+      }
+
+      document.querySelectorAll('.preset-mu').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mu = parseFloat(btn.dataset.mu);
+          state.baseMu = mu;
+          sliderMu.value = mu;
+          highlightActiveMuPreset();
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.btn-wavelength').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.wavelengthKey = btn.dataset.wavelength;
+          document.querySelectorAll('.btn-wavelength').forEach(b => {
+            const key = b.dataset.wavelength;
+            const active = key === state.wavelengthKey;
+            if (active) {
+              const borderMap = {
+                red: 'border-2 border-rose-500 bg-rose-950/50',
+                green: 'border-2 border-emerald-400 bg-emerald-950/50',
+                violet: 'border-2 border-violet-400 bg-violet-950/50'
+              };
+              b.className = `btn-wavelength p-2.5 rounded-xl text-center transition-all ${borderMap[key]}`;
+            } else {
+              b.className = 'btn-wavelength p-2.5 rounded-xl border border-zinc-700 bg-black hover:border-zinc-500 text-center transition-all';
+            }
+          });
+          syncAll();
+        });
+      });
+
+      btnSpectrumOverlay.addEventListener('click', () => {
+        state.showSpectrumOverlay = !state.showSpectrumOverlay;
+        txtSpectrumOverlay.textContent = state.showSpectrumOverlay ? 'RGB Overlay: ON' : 'RGB Overlay: OFF';
+      });
+
+      btnWavefronts.addEventListener('click', () => {
+        state.showWavefronts = !state.showWavefronts;
+        txtWavefronts.textContent = state.showWavefronts ? 'Wavefronts: ON' : 'Wavefronts: OFF';
+      });
+
+      btnToggleTriangle.addEventListener('click', () => {
+        state.showTriangle = !state.showTriangle;
+        txtToggleTriangle.textContent = state.showTriangle ? 'Hide △PQR' : 'Show △PQR';
+      });
+
+      btnPlayPause.addEventListener('click', () => {
+        state.isPlaying = !state.isPlaying;
+        iconPause.classList.toggle('hidden', !state.isPlaying);
+        iconPlay.classList.toggle('hidden', state.isPlaying);
+        txtPlayPause.textContent = state.isPlaying ? 'Pause' : 'Play';
+      });
+
+      btnReset.addEventListener('click', () => {
+        state.angleDeg = 45.0;
+        state.thicknessCm = 5.0;
+        state.baseMu = 1.50;
+        state.wavelengthKey = 'red';
+        state.showTriangle = true;
+        state.showSpectrumOverlay = false;
+        state.showWavefronts = true;
+        state.isPlaying = true;
+
+        sliderAngle.value = 45;
+        sliderThickness.value = 5;
+        sliderMu.value = 1.50;
+
+        txtSpectrumOverlay.textContent = 'RGB Overlay: OFF';
+        txtWavefronts.textContent = 'Wavefronts: ON';
+        txtToggleTriangle.textContent = 'Hide △PQR';
+        iconPause.classList.remove('hidden');
+        iconPlay.classList.add('hidden');
+        txtPlayPause.textContent = 'Pause';
+
+        document.querySelector('[data-wavelength="red"]').click();
+        highlightActiveMuPreset();
+        syncAll();
+      });
+
+      function updateAngleFromPointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        const dx = pointOfIncidence.x - x;
+        const dy = pointOfIncidence.y - y;
+        if (dy > 5) {
+          let deg = (Math.atan2(Math.max(0, dx), dy) * 180) / Math.PI;
+          deg = Math.max(0, Math.min(85, Math.round(deg * 2) / 2));
+          state.angleDeg = deg;
+          sliderAngle.value = deg;
+          syncAll();
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        state.isDraggingRay = true;
+        updateAngleFromPointer(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (state.isDraggingRay) updateAngleFromPointer(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mouseup', () => {
+        state.isDraggingRay = false;
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          state.isDraggingRay = true;
+          updateAngleFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (state.isDraggingRay && e.touches.length > 0) {
+          updateAngleFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        state.isDraggingRay = false;
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        syncAll();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
